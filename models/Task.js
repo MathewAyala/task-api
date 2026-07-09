@@ -2,7 +2,7 @@
 const { DataTypes } = require("sequelize");
 const db = require("../db");
 
-const Task = db.define("task", {
+const Task = db.define("Task", {
   title: {
     type: DataTypes.STRING,
     allowNull: false,
