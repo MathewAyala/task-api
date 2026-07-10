@@ -11,7 +11,7 @@ const User = db.define("User", {
     type: DataTypes.STRING,
     allowNull: false,
     unique: true,
-    validate: { notEmpty: true },
+    validate: { notEmpty: true, isEmail: true },
   },
   password: {
     type: DataTypes.STRING,

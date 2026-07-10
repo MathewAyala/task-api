@@ -13,9 +13,16 @@ router.get('/:id', async (req,res, next) => {
 })
 
 router.post('/', async (req, res, next) => {
-    const newUser = User.create( req.body
-    );
-    res.status(201).json(newUser)
+    try{
+        const newUser = User.create(req.body);
+        es.status(201).json(newUser);
+    }catch(err){
+        if (err.name === "SequelizeValidationError") {
+        return res.status(400).json({ error: err.errors[0].message });
+        }
+        next(err)
+    }   
+
 })
 
 router.patch('/:id', async (req, res, next) => {
